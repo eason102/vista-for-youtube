@@ -30,6 +30,6 @@ xcrun safari-web-extension-converter ext --project-location xcode --app-name 'Vi
 
 ## 5. 上傳
 ```sh
-TEAM=你的TeamID tools/release.sh
+TEAM=HMTAMRP37K tools/release.sh   # UPLOAD=0 只匯出 .pkg 不上傳
 ```
 之後到 App Store Connect 選這個 build 送審(上架資料見 `docs/appstore.md`)。
