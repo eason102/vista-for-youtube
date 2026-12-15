@@ -1,12 +1,29 @@
 {
   "manifest_version": 3,
-  "name": "YT Theater Fill",
-  "description": "YouTube 劇院模式下影片佔滿視窗,直播時保留右側聊天室;開影片自動切最高畫質。",
-  "version": "0.3.0",
-  "permissions": ["storage"],
+  "default_locale": "en",
+  "name": "__MSG_extName__",
+  "description": "__MSG_extDesc__",
+  "version": "1.0.0",
+  "icons": {
+    "48": "images/icon-48.png",
+    "64": "images/icon-64.png",
+    "96": "images/icon-96.png",
+    "128": "images/icon-128.png",
+    "256": "images/icon-256.png",
+    "512": "images/icon-512.png"
+  },
+  "permissions": [
+    "storage"
+  ],
   "action": {
-    "default_title": "YT Theater Fill",
-    "default_popup": "options.html"
+    "default_title": "Vista for YouTube",
+    "default_popup": "options.html",
+    "default_icon": {
+      "16": "images/toolbar-16.png",
+      "19": "images/toolbar-19.png",
+      "32": "images/toolbar-32.png",
+      "38": "images/toolbar-38.png"
+    }
   },
   "options_ui": {
     "page": "options.html",
@@ -14,19 +31,37 @@
   },
   "content_scripts": [
     {
-      "matches": ["*://www.youtube.com/*"],
-      "css": ["theater.css"],
-      "js": ["settings.js", "content.js"],
+      "matches": [
+        "*://www.youtube.com/*"
+      ],
+      "css": [
+        "theater.css"
+      ],
+      "js": [
+        "settings.js",
+        "content.js"
+      ],
       "run_at": "document_start"
     },
     {
-      "matches": ["*://www.youtube.com/*"],
-      "js": ["quality.js"],
+      "matches": [
+        "*://www.youtube.com/*"
+      ],
+      "js": [
+        "quality.js"
+      ],
       "run_at": "document_idle",
       "world": "MAIN"
     }
   ],
   "web_accessible_resources": [
-    { "resources": ["quality.js"], "matches": ["*://www.youtube.com/*"] }
+    {
+      "resources": [
+        "quality.js"
+      ],
+      "matches": [
+        "*://www.youtube.com/*"
+      ]
+    }
   ]
 }

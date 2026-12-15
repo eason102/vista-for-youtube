@@ -32,6 +32,7 @@
   function applySettings(s) {
     settings = s;
     root.dataset.ytfQuality = !s.autoQuality ? "off" : s.preferPremium ? "premium" : "max";
+    root.dataset.ytfQualityCap = String(Number(s.maxQuality) || 0);
     sched();
   }
   globalThis.YTF_SETTINGS.load().then(applySettings);

@@ -1,0 +1,41 @@
+{
+  "extName": {
+    "message": "Vista for YouTube"
+  },
+  "extDesc": {
+    "message": "YouTube 劇院模式影片撐滿視窗(直播聊天室保留在右側),並自動切換最佳畫質。"
+  },
+  "optTitle": {
+    "message": "Vista for YouTube"
+  },
+  "theaterFill": {
+    "message": "劇院模式滿版"
+  },
+  "theaterFillDesc": {
+    "message": "劇院模式下影片撐滿視窗,直播聊天室貼右側"
+  },
+  "autoQuality": {
+    "message": "自動最高畫質"
+  },
+  "autoQualityDesc": {
+    "message": "開影片時自動切到可用的最高畫質"
+  },
+  "maxQuality": {
+    "message": "畫質上限"
+  },
+  "maxQualityDesc": {
+    "message": "自動切換最高只到這裡;影片沒有這麼高就用它最高的"
+  },
+  "capBest": {
+    "message": "最高可用"
+  },
+  "preferPremium": {
+    "message": "優先 Premium 強化位元率"
+  },
+  "preferPremiumDesc": {
+    "message": "需 YouTube Premium;沒有時自動用一般最高畫質"
+  },
+  "saved": {
+    "message": "已儲存,YouTube 分頁即時套用"
+  }
+}

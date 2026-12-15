@@ -1,5 +1,5 @@
 /*
- * YT Theater Fill — 只在 html.ytf-theater(content.js 判定為劇院模式且非全螢幕)時生效。
+ * Vista for YouTube — 劇院滿版: 只在 html.ytf-theater(content.js 判定為劇院模式且非全螢幕)時生效。
  * 依 YouTube 2026-12 實測 DOM:
  *   ytd-watch-flexy[theater] > #full-bleed-container > #player-full-bleed-container + #panels-full-bleed-container
  *   直播聊天室在劇院模式為 ytd-live-chat-frame#chat[theater-watch-while](position:fixed),寬度由 YouTube 控制。

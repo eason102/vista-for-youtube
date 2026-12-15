@@ -1,3 +1,5 @@
 node_modules
 xcode/**/xcuserdata
 tests/out*
+build/
+.DS_Store

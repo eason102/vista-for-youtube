@@ -1,0 +1,41 @@
+{
+  "extName": {
+    "message": "Vista for YouTube"
+  },
+  "extDesc": {
+    "message": "Fill the window in YouTube theater mode (live chat stays on the right) and auto-select the best video quality."
+  },
+  "optTitle": {
+    "message": "Vista for YouTube"
+  },
+  "theaterFill": {
+    "message": "Fill window in theater mode"
+  },
+  "theaterFillDesc": {
+    "message": "Video fills the whole window in theater mode; live chat stays on the right"
+  },
+  "autoQuality": {
+    "message": "Auto best quality"
+  },
+  "autoQualityDesc": {
+    "message": "Switch to the highest available quality when a video opens"
+  },
+  "maxQuality": {
+    "message": "Quality limit"
+  },
+  "maxQualityDesc": {
+    "message": "Never pick above this; if the video doesn't go that high, its best is used"
+  },
+  "capBest": {
+    "message": "Best available"
+  },
+  "preferPremium": {
+    "message": "Prefer Premium enhanced bitrate"
+  },
+  "preferPremiumDesc": {
+    "message": "Requires YouTube Premium; falls back to the normal best quality"
+  },
+  "saved": {
+    "message": "Saved — applied to open YouTube tabs"
+  }
+}

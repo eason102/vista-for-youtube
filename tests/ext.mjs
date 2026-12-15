@@ -24,7 +24,7 @@ try {
 
   const state = () => page.evaluate(() => {
     const p = document.querySelector('#movie_player');
-    return { mode: document.documentElement.dataset.ytfQuality, applied: document.documentElement.dataset.ytfQualityApplied,
+    return { mode: document.documentElement.dataset.ytfQuality, cap: document.documentElement.dataset.ytfQualityCap, applied: document.documentElement.dataset.ytfQualityApplied,
       quality: p.getPlaybackQuality?.(), levels: p.getAvailableQualityLevels?.(),
       theaterCls: document.documentElement.classList.contains('ytf-theater') };
   });
@@ -53,6 +53,22 @@ try {
   s = await state();
   check('只開自動畫質 → 頁面 max', s.mode === 'max', s.mode);
   await ep.click('#preferPremium');
+
+  // 畫質上限下拉選單:選 720p → 頁面即時降到 720p;改回最高可用 → 回到最高
+  const opts = await ep.evaluate(() => [...document.querySelectorAll('#maxQuality option')].map(o => o.textContent));
+  check('下拉選單選項', (opts[0] === '最高可用' || opts[0] === 'Best available') && opts.includes('720p') && opts.length === 8, opts);
+  await ep.selectOption('#maxQuality', '720'); await page.waitForTimeout(2500);
+  s = await state();
+  check('上限 720p → 即時切到 720p', s.cap === '720' && s.quality === 'hd720', { cap: s.cap, quality: s.quality });
+  await ep.click('#autoQuality');
+  check('關自動畫質 → 下拉選單停用', await ep.evaluate(() => document.getElementById('maxQuality').disabled));
+  await ep.click('#autoQuality');
+  await ep.selectOption('#maxQuality', '0'); await page.waitForTimeout(2500);
+  s = await state();
+  check('改回最高可用 → 回到最高', s.cap === '0' && s.quality === s.levels[0], { cap: s.cap, quality: s.quality });
+  await ep.selectOption('#maxQuality', '1080'); await ep.reload();
+  check('上限設定重開後保留', await ep.evaluate(() => document.getElementById('maxQuality').value) === '1080');
+  await ep.selectOption('#maxQuality', '0');
 
   // 劇院滿版開關
   await page.evaluate(() => document.querySelector('.ytp-size-button').click()); await page.waitForTimeout(2500);

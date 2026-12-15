@@ -1,18 +1,21 @@
 {
-  "name": "yt-theater-fill",
+  "name": "vista-for-youtube",
   "version": "1.0.0",
   "scripts": {
-    "test": "node tests/quality-unit.mjs && node tests/ext.mjs",
+    "test": "node tests/quality-unit.mjs && node tests/i18n.mjs && node tests/ext.mjs",
     "test:unit": "node tests/quality-unit.mjs",
+    "test:i18n": "node tests/i18n.mjs",
     "test:ext": "node tests/ext.mjs",
     "test:layout": "node tests/layout.mjs",
     "test:perf": "node tests/perf.mjs",
     "test:jank": "node tests/jank.mjs webkit",
-    "probe": "node tests/probe.mjs"
+    "probe": "node tests/probe.mjs",
+    "icons": "node tools/icons.mjs \"xcode/Vista for YouTube/Vista for YouTube/Assets.xcassets/AppIcon.appiconset\""
   },
   "type": "module",
   "devDependencies": {
     "playwright": "^1.66.0"
   },
-  "private": true
+  "private": true,
+  "license": "MIT"
 }
