@@ -1,46 +1,67 @@
 (() => {
   // 所有依賴 YouTube DOM 的選擇器集中在這裡
   const SEL = {
-    app: "ytd-app",
     watch: "ytd-watch-flexy",
     masthead: "#masthead-container",
   };
+  // 只監看 ytd-watch-flexy 本身的這幾個屬性(不監看整個子樹,
+  // 否則 YouTube 每秒大量的屬性變動都要經過觀察者比對)
   const WATCH_ATTRS = ["theater", "fullscreen", "live-chat-present-and-expanded", "fixed-panels"];
   const root = document.documentElement;
+  let observed = null;
+  let mastheadH = "";
   let lastKey = "";
 
-  function update() {
+  const mo = new MutationObserver(() => sched());
+
+  function attach() {
     const w = document.querySelector(SEL.watch);
+    if (w === observed) return;
+    mo.disconnect();
+    observed = w;
+    if (w) mo.observe(w, { attributes: true, attributeFilter: WATCH_ATTRS });
+  }
+
+  // class 只在狀態真的改變時才寫,避免無謂的整頁樣式失效
+  function setClass(name, want) {
+    if (root.classList.contains(name) !== want) root.classList.toggle(name, want);
+  }
+
+  function update() {
+    attach();
+    const w = observed;
     const theater = location.pathname === "/watch" && !!w &&
       w.hasAttribute("theater") && !w.hasAttribute("fullscreen");
-    root.classList.toggle("ytf-theater", theater);
-    root.classList.toggle("ytf-scrolled", theater && window.scrollY > 0);
-    const m = document.querySelector(SEL.masthead);
-    if (m && m.offsetHeight) root.style.setProperty("--ytf-masthead-h", m.offsetHeight + "px");
-
-    // 版面狀態真的變了才通知播放器重算尺寸(避免 resize → update → resize 迴圈)
-    const key = [theater, w && w.hasAttribute("live-chat-present-and-expanded"), innerWidth, innerHeight].join("|");
+    setClass("ytf-theater", theater);
+    setClass("ytf-scrolled", theater && window.scrollY > 0);
+    // 劇院/聊天室狀態切換時通知播放器重算一次尺寸(YouTube 不會因我們改 CSS 高度自己重算)
+    const key = theater + "|" + (!!w && w.hasAttribute("live-chat-present-and-expanded"));
     if (theater && key !== lastKey) requestAnimationFrame(() => window.dispatchEvent(new Event("resize")));
     lastKey = key;
+    if (theater) {
+      const m = document.querySelector(SEL.masthead);
+      const h = m && m.offsetHeight ? m.offsetHeight + "px" : "";
+      if (h && h !== mastheadH) { mastheadH = h; root.style.setProperty("--ytf-masthead-h", h); }
+    }
   }
 
   let timer;
-  const sched = () => { clearTimeout(timer); timer = setTimeout(update, 60); };
+  function sched() { clearTimeout(timer); timer = setTimeout(update, 60); }
 
-  function observe() {
-    new MutationObserver(sched).observe(document.querySelector(SEL.app) || document.body, {
-      subtree: true, attributes: true, attributeFilter: WATCH_ATTRS,
-    });
-  }
-
+  // SPA 換頁時 ytd-watch-flexy 可能才出現或被換掉
   window.addEventListener("yt-navigate-finish", sched);
-  // 只有實際視窗尺寸改變才會讓 key 不同,自己發的 resize 不會再觸發重算
-  window.addEventListener("resize", sched);
+  document.addEventListener("yt-page-data-updated", sched);
+
+  // 捲動:每幀最多處理一次
+  let ticking = false;
   window.addEventListener("scroll", () => {
-    root.classList.toggle("ytf-scrolled", root.classList.contains("ytf-theater") && window.scrollY > 0);
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      setClass("ytf-scrolled", root.classList.contains("ytf-theater") && window.scrollY > 0);
+    });
   }, { passive: true });
 
-  if (document.querySelector(SEL.app)) observe();
-  else document.addEventListener("DOMContentLoaded", observe);
   update();
 })();
