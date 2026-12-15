@@ -1,12 +1,32 @@
 {
   "manifest_version": 3,
   "name": "YT Theater Fill",
-  "description": "YouTube 劇院模式下影片佔滿視窗,直播時保留右側聊天室。",
-  "version": "0.2.1",
-  "content_scripts": [{
-    "matches": ["*://www.youtube.com/*"],
-    "css": ["theater.css"],
-    "js": ["content.js"],
-    "run_at": "document_idle"
-  }]
+  "description": "YouTube 劇院模式下影片佔滿視窗,直播時保留右側聊天室;開影片自動切最高畫質。",
+  "version": "0.3.0",
+  "permissions": ["storage"],
+  "action": {
+    "default_title": "YT Theater Fill",
+    "default_popup": "options.html"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": false
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://www.youtube.com/*"],
+      "css": ["theater.css"],
+      "js": ["settings.js", "content.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["*://www.youtube.com/*"],
+      "js": ["quality.js"],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    }
+  ],
+  "web_accessible_resources": [
+    { "resources": ["quality.js"], "matches": ["*://www.youtube.com/*"] }
+  ]
 }

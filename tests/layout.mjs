@@ -6,7 +6,8 @@ import { readFileSync, mkdirSync } from 'node:fs';
 const LIVE = process.argv[2] || 'https://www.youtube.com/watch?v=yeYC0mbSIOo';
 const VOD = process.argv[3] || 'https://www.youtube.com/watch?v=dQw4w9WgXcQ';
 const css = readFileSync(new URL('../ext/theater.css', import.meta.url), 'utf8');
-const js = readFileSync(new URL('../ext/content.js', import.meta.url), 'utf8');
+const STUB = 'globalThis.YTF_SETTINGS={DEFAULTS:{theaterFill:true,autoQuality:false,preferPremium:false},load:async()=>globalThis.YTF_SETTINGS.DEFAULTS,onChange(){}};';
+const js = STUB + readFileSync(new URL('../ext/content.js', import.meta.url), 'utf8');
 mkdirSync('tests/out', { recursive: true });
 
 const results = [];

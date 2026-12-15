@@ -2,7 +2,12 @@
   "name": "yt-theater-fill",
   "version": "1.0.0",
   "scripts": {
+    "test": "node tests/quality-unit.mjs && node tests/ext.mjs",
+    "test:unit": "node tests/quality-unit.mjs",
+    "test:ext": "node tests/ext.mjs",
     "test:layout": "node tests/layout.mjs",
+    "test:perf": "node tests/perf.mjs",
+    "test:jank": "node tests/jank.mjs webkit",
     "probe": "node tests/probe.mjs"
   },
   "type": "module",

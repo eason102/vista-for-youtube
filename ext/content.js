@@ -27,16 +27,26 @@
     if (root.classList.contains(name) !== want) root.classList.toggle(name, want);
   }
 
+  // 設定:由 settings.js 讀取;畫質設定交給主世界的 quality.js(透過 <html data-ytf-quality>)
+  let settings = { ...globalThis.YTF_SETTINGS.DEFAULTS };
+  function applySettings(s) {
+    settings = s;
+    root.dataset.ytfQuality = !s.autoQuality ? "off" : s.preferPremium ? "premium" : "max";
+    sched();
+  }
+  globalThis.YTF_SETTINGS.load().then(applySettings);
+  globalThis.YTF_SETTINGS.onChange(applySettings);
+
   function update() {
     attach();
     const w = observed;
-    const theater = location.pathname === "/watch" && !!w &&
+    const theater = settings.theaterFill && location.pathname === "/watch" && !!w &&
       w.hasAttribute("theater") && !w.hasAttribute("fullscreen");
     setClass("ytf-theater", theater);
     setClass("ytf-scrolled", theater && window.scrollY > 0);
     // 劇院/聊天室狀態切換時通知播放器重算一次尺寸(YouTube 不會因我們改 CSS 高度自己重算)
     const key = theater + "|" + (!!w && w.hasAttribute("live-chat-present-and-expanded"));
-    if (theater && key !== lastKey) requestAnimationFrame(() => window.dispatchEvent(new Event("resize")));
+    if (key !== lastKey && (theater || lastKey)) requestAnimationFrame(() => window.dispatchEvent(new Event("resize")));
     lastKey = key;
     if (theater) {
       const m = document.querySelector(SEL.masthead);

@@ -6,7 +6,8 @@ import { readFileSync } from 'node:fs';
 const LIVE = process.argv[2] || 'https://www.youtube.com/watch?v=yeYC0mbSIOo';
 const SECS = Number(process.argv[3] || 30);
 const css = readFileSync(new URL('../ext/theater.css', import.meta.url), 'utf8');
-const js = readFileSync(new URL('../ext/content.js', import.meta.url), 'utf8');
+const STUB = 'globalThis.YTF_SETTINGS={DEFAULTS:{theaterFill:true,autoQuality:false,preferPremium:false},load:async()=>globalThis.YTF_SETTINGS.DEFAULTS,onChange(){}};';
+const js = STUB + readFileSync(new URL('../ext/content.js', import.meta.url), 'utf8');
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.0.0 Safari/537.36';
 
 // 在頁面載入前就掛上計數器:resize 事件數、MutationObserver 回呼數、rAF 幀數

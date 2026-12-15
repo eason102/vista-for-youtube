@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>YT Theater Fill 設定</title>
+<style>
+  :root { color-scheme: light dark; font: 13px -apple-system, system-ui, sans-serif; }
+  body { margin: 0; padding: 14px 16px; min-width: 280px; }
+  h1 { font-size: 14px; margin: 0 0 10px; }
+  label.row { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-top: 1px solid color-mix(in srgb, currentColor 15%, transparent); cursor: pointer; }
+  label.row:first-of-type { border-top: 0; }
+  label.row.sub { padding-left: 24px; }
+  label.row.disabled { opacity: .45; cursor: default; }
+  .t { font-weight: 600; }
+  .d { opacity: .7; font-size: 12px; margin-top: 2px; }
+  input { margin-top: 2px; }
+  #status { font-size: 11px; opacity: .6; min-height: 1em; margin-top: 6px; }
+</style>
+</head>
+<body>
+  <h1>YT Theater Fill</h1>
+  <label class="row"><input type="checkbox" id="theaterFill">
+    <div><div class="t">劇院模式滿版</div><div class="d">劇院模式下影片撐滿視窗,直播聊天室貼右側</div></div></label>
+  <label class="row"><input type="checkbox" id="autoQuality">
+    <div><div class="t">自動最高畫質</div><div class="d">開影片時自動切到可用的最高畫質</div></div></label>
+  <label class="row sub" id="premiumRow"><input type="checkbox" id="preferPremium">
+    <div><div class="t">優先 Premium 強化位元率</div><div class="d">需 YouTube Premium;沒有時自動用一般最高畫質</div></div></label>
+  <div id="status"></div>
+  <script src="settings.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

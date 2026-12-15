@@ -62,9 +62,13 @@
           "path": "<PROJECT>/YT Theater Fill Extension",
           "name": "Resources",
           "children": [
+            { "path": "../../../ext/options.js", "target-membership": [ "YT Theater Fill Extension/resources" ] },
+            { "path": "../../../ext/quality.js", "target-membership": [ "YT Theater Fill Extension/resources" ] },
             { "path": "../../../ext/theater.css", "target-membership": [ "YT Theater Fill Extension/resources" ] },
             { "path": "../../../ext/manifest.json", "target-membership": [ "YT Theater Fill Extension/resources" ] },
+            { "path": "../../../ext/options.html", "target-membership": [ "YT Theater Fill Extension/resources" ] },
             { "path": "../../../ext/content.js", "target-membership": [ "YT Theater Fill Extension/resources" ] },
+            { "path": "../../../ext/settings.js", "target-membership": [ "YT Theater Fill Extension/resources" ] },
           ],
         },
         { "path": "SafariWebExtensionHandler.swift", "target-membership": [ "YT Theater Fill Extension/compile-sources" ] },
@@ -74,15 +78,15 @@
       "kind": "group",
       "name": "Products",
       "children": [
-        { "path": "<PRODUCTS>/YT Theater Fill.app", "id": "0734EABE30D14EC100961AC7", "type": "wrapper.application", "index": false },
-        { "path": "<PRODUCTS>/YT Theater Fill Extension.appex", "id": "0734EAD930D14EC200961AC7", "type": "wrapper.app-extension", "index": false, "target-membership": [ { "build-phase": "YT Theater Fill/copy/Embed Foundation Extensions", "header-preservation": "remove-on-copy" } ] },
+        { "path": "<PRODUCTS>/YT Theater Fill.app", "id": "071F66BB30D1615A00EBFAC4", "type": "wrapper.application", "index": false },
+        { "path": "<PRODUCTS>/YT Theater Fill Extension.appex", "id": "071F66D630D1615B00EBFAC4", "type": "wrapper.app-extension", "index": false, "target-membership": [ { "build-phase": "YT Theater Fill/copy/Embed Foundation Extensions", "header-preservation": "remove-on-copy" } ] },
       ],
     },
   ],
   "targets": [
     {
       "name": "YT Theater Fill",
-      "id": "0734EABD30D14EC100961AC7",
+      "id": "071F66BA30D1615A00EBFAC4",
       "product": "Products/YT Theater Fill.app",
       "product-type": "application",
       "dependencies": [
@@ -138,7 +142,7 @@
       },
     }, {
       "name": "YT Theater Fill Extension",
-      "id": "0734EAD830D14EC200961AC7",
+      "id": "071F66D530D1615B00EBFAC4",
       "product": "Products/YT Theater Fill Extension.appex",
       "product-type": "app-extension",
       "build-phases": [

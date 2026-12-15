@@ -6,7 +6,8 @@ import { readFileSync } from 'node:fs';
 const ENGINE = process.argv[2] || 'webkit';
 const LIVE = process.argv[3] || 'https://www.youtube.com/watch?v=yeYC0mbSIOo';
 const css = readFileSync(new URL('../ext/theater.css', import.meta.url), 'utf8');
-const js = readFileSync(new URL('../ext/content.js', import.meta.url), 'utf8');
+const STUB = 'globalThis.YTF_SETTINGS={DEFAULTS:{theaterFill:true,autoQuality:false,preferPremium:false},load:async()=>globalThis.YTF_SETTINGS.DEFAULTS,onChange(){}};';
+const js = STUB + readFileSync(new URL('../ext/content.js', import.meta.url), 'utf8');
 const UA = ENGINE === 'webkit'
   ? 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Safari/605.1.15'
   : 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.0.0 Safari/537.36';
