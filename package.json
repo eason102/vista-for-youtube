@@ -1,0 +1,13 @@
+{
+  "name": "yt-theater-fill",
+  "version": "1.0.0",
+  "scripts": {
+    "test:layout": "node tests/layout.mjs",
+    "probe": "node tests/probe.mjs"
+  },
+  "type": "module",
+  "devDependencies": {
+    "playwright": "^1.66.0"
+  },
+  "private": true
+}

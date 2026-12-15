@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "YT Theater Fill",
+  "description": "YouTube 劇院模式下影片佔滿視窗,直播時保留右側聊天室。",
+  "version": "0.2.0",
+  "content_scripts": [{
+    "matches": ["*://www.youtube.com/*"],
+    "css": ["theater.css"],
+    "js": ["content.js"],
+    "run_at": "document_idle"
+  }]
+}

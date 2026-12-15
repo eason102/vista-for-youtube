@@ -1,0 +1,35 @@
+/*
+ * YT Theater Fill — 只在 html.ytf-theater(content.js 判定為劇院模式且非全螢幕)時生效。
+ * 依 YouTube 2026-12 實測 DOM:
+ *   ytd-watch-flexy[theater] > #full-bleed-container > #player-full-bleed-container + #panels-full-bleed-container
+ *   直播聊天室在劇院模式為 ytd-live-chat-frame#chat[theater-watch-while](position:fixed),寬度由 YouTube 控制。
+ * 不硬寫聊天室寬度:播放器寬度由 YouTube 的 flex 版面自動扣掉。
+ */
+
+/* 頂欄:頁面在頂端時收起,往下捲才出現 */
+html.ytf-theater #masthead-container {
+  transform: translateY(-100%);
+  transition: transform .2s ease;
+}
+html.ytf-theater.ytf-scrolled #masthead-container { transform: none; }
+html.ytf-theater ytd-page-manager#page-manager { margin-top: 0 !important; }
+
+/* 播放器區塊撐滿整個視窗高度 */
+html.ytf-theater ytd-watch-flexy[theater] #full-bleed-container,
+html.ytf-theater ytd-watch-flexy[theater] #player-full-bleed-container {
+  height: 100vh !important;
+  max-height: none !important;
+  min-height: 0 !important;
+}
+
+/* 直播聊天室:貼齊視窗頂端、整個高度 */
+html.ytf-theater ytd-watch-flexy[theater] ytd-live-chat-frame#chat[theater-watch-while] {
+  top: 0 !important;
+  height: 100vh !important;
+  max-height: none !important;
+}
+/* 往下捲、頂欄出現時讓出頂欄高度 */
+html.ytf-theater.ytf-scrolled ytd-watch-flexy[theater] ytd-live-chat-frame#chat[theater-watch-while] {
+  top: var(--ytf-masthead-h, 56px) !important;
+  height: calc(100vh - var(--ytf-masthead-h, 56px)) !important;
+}
